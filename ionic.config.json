@@ -1,0 +1,7 @@
+{
+  "name": "BottleFlipMaster",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
