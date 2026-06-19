@@ -1,2 +1,28 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+// src/theme/variables.scss
+
+// src/theme/variables.scss
+
+:root {
+  // 1. FONT: Gunakan font bawaan sistem agar 100% Offline & Stabil
+  --ion-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+  // 2. WARNA: Override warna dasar Ionic untuk Dark Mode
+  --ion-background-color: #0d1117; 
+  --ion-text-color: #ffffff;
+  
+  // 3. NEON COLORS: Definisi warna custom
+  --neon-purple: #c084fc; 
+  --neon-green: #4ade80;  
+  --neon-yellow: #facc15; 
+  --neon-blue: #3b82f6;   
+
+  // HAPUS BARIS '--ion-font-family: 'Changa'...' yang tadi ada di sini
+}
+
+// 4. UTILITY: Font untuk angka agar lebar angka tetap konsisten (tidak goyang saat skor bertambah)
+.font-mono {
+  font-family: "Lucida Console", Monaco, monospace;
+  letter-spacing: 1px;
+}

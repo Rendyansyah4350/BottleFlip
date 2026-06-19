@@ -1,6 +1,12 @@
+/* Global Font & Variables (Pastikan ini ada di variables.scss atau di atas file ini) */
+:root {
+  --neon-purple: #c084fc;
+  --neon-green: #4ade80;
+  --neon-yellow: #facc15;
+}
+
 #container {
   text-align: center;
-
   position: absolute;
   left: 0;
   right: 0;
@@ -16,12 +22,334 @@
 #container p {
   font-size: 16px;
   line-height: 22px;
-
   color: #8c8c8c;
-
   margin: 0;
 }
 
 #container a {
   text-decoration: none;
+}
+
+// 1. Toolbar & Title
+ion-toolbar {
+  --background: transparent;
+  padding: 10px 10px 0;
+}
+
+.game-title {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.status-icons {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  ion-icon {
+    font-size: 20px;
+    margin: 0 5px;
+  }
+}
+
+// 2. Content & Grid Background
+.game-content {
+  --background: radial-gradient(circle at center, #111827 0%, #0d1117 100%);
+  background-image: linear-gradient(#1a202c 1px, transparent 1px),
+                    linear-gradient(90deg, #1a202c 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; // Paksa tinggi tepat 100% layar
+  width: 100%;
+  overflow: hidden; // Cegah scroll yang tidak diinginkan
+  position: relative;
+}
+
+.stats-section {
+  height: 20vh; // Jatah 20% layar untuk skor
+  display: flex;
+  align-items: center;
+}
+
+.bottle-section {
+  height: 55vh; // Jatah 55% layar untuk botol (Area paling besar)
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.controls-section {
+  height: 25vh; // Jatah 25% layar untuk tombol
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom); // Beri jarak untuk HP layar poni bawah
+}
+
+// 3. Stats Grid Styling
+.stats-grid {
+  margin-top: 20px;
+  ion-col {
+    padding: 8px;
+  }
+}
+
+.stat-box {
+  background: rgba(18, 24, 39, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 15px 10px;
+  text-align: center;
+  
+  .stat-label {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 1px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  
+  .stat-value {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    margin-top: 5px;
+  }
+
+  &.neon-purple .stat-value {
+    color: var(--neon-purple);
+    text-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+  }
+  
+  &.neon-green .stat-value {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+  }
+  
+  &.neon-yellow .stat-value {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+  }
+}
+
+// 4. Game Stage (Botol)
+.stage {
+  height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5vh;  
+  perspective: 1000px;
+}
+
+.bottle-container {
+  width: 70px;
+  transform-origin: bottom center;
+  transition: none; // Hapus transisi agar tidak bertabrakan dengan keyframe
+
+  // Class Animasi yang dipicu dari TS
+  &.anim-success {
+    animation: flip-success 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  &.anim-fail {
+    animation: flip-fail 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  // State akhir setelah animasi selesai
+  &.landed {
+    transform: rotate(0deg);
+  }
+  
+  &.fallen {
+    transform: rotate(90deg) translateY(15px);
+  }
+}
+
+// Botol CSS Murni
+.css-bottle {
+  position: relative;
+  width: 60px;
+  height: 180px;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 15px var(--neon-purple));
+
+  .bottle-cap {
+    width: 30px;
+    height: 15px;
+    background: #5b21b6;
+    margin: 0 auto;
+    border-radius: 4px 4px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .bottle-neck {
+    width: 25px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 auto;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    border-right: 2px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .bottle-body {
+    width: 60px;
+    height: 135px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px 10px 15px 15px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(4px);
+  }
+
+  .water-level {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, #7c3aed, #c084fc);
+    box-shadow: 0 -5px 15px rgba(192, 132, 252, 0.4);
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+// 5. Floor Shadow
+.floor-shadow {
+  width: 150px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  margin: -20px auto 0;
+  filter: blur(5px);
+}
+
+.controls-container {
+  margin-top: 2vh; 
+  padding-bottom: 20px;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+}
+
+.tap-text {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.buttons-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.game-button {
+  flex: 1;
+  padding: 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.flip-button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #1a1a1a;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.2), 
+              inset 0 -5px 15px rgba(139, 92, 246, 0.1);
+}
+
+.reset-button {
+  background: transparent;
+  color: #ccc;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.intro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 17, 23, 0.95); // Background gelap pekat
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.5s ease-in;
+}
+
+.intro-content {
+  text-align: center;
+  
+  .neon-text {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 0 20px var(--neon-purple);
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: var(--neon-green);
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+  }
+}
+
+.start-btn {
+  max-width: 200px;
+  margin: 0 auto;
+  box-shadow: 0 0 20px var(--neon-purple);
+}
+
+// Logo botol versi kecil untuk intro
+.css-bottle.small {
+  transform: scale(0.6);
+  margin-bottom: -40px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// 7. Keyframes Animasi Baru (Smooth)
+@keyframes flip-success {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-220px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+@keyframes flip-fail {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-220px) rotate(180deg); }
+  80% { transform: translateY(-20px) rotate(330deg); } // Ancang-ancang jatuh
+  100% { transform: translateY(0) rotate(450deg); } // Berakhir di 90 derajat
 }
